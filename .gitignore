@@ -1,0 +1,27 @@
+# Локальные тяжёлые данные (скачиваются скриптами) и кэши
+data/fits/
+data/scripts/
+data/lc_index.csv
+data/test_lc.fits
+cache_test/
+preview/
+__pycache__/
+*.log
+
+# Служебные локальные файлы
+_gh_*.py
+ckpt_*.pt
+!ckpt_FNO_k9.pt
+!ckpt_FNO_k9_s43.pt
+!ckpt_FNO_k9_s44.pt
+!ckpt_CNN.pt
+quick*.py
+quick*.json
+fno_variants.*
+fno_k.log
+eval_aux.py
+diag_features.py
+fusion_logit_*.npy
+out_tess_examples.png
+results_quick.json
+*.tmp
