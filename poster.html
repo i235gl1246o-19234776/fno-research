@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Постер — Нейронный оператор Фурье для поиска транзитов экзопланет по данным TESS</title>
+<style>
+@font-face { font-family: 'Montserrat'; src: url('poster_fonts/Montserrat.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: 'Inter'; src: url('poster_fonts/Inter.ttf') format('truetype'); font-weight: 100 900; font-style: normal; }
+@page { size: 841mm 594mm; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 841mm; height: 594mm; }
+body { background: #eef3f9; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; color: #16233b; -webkit-font-smoothing: antialiased; overflow: hidden; }
+.page { width: 841mm; height: 594mm; position: relative; overflow: hidden; background: #eef3f9; }
+
+/* ---------------- HEADER ---------------- */
+.header { position: relative; height: 88mm; padding: 6.5mm 13mm 5mm 13mm; color: #fff;
+  background: linear-gradient(105deg, #071d43 0%, #0b2d63 42%, #12478f 78%, #1557ad 100%); overflow: hidden; }
+.header::before { content:""; position:absolute; right:-60mm; top:-55mm; width: 250mm; height: 250mm; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(84,170,255,.38), rgba(31,111,224,0) 62%); }
+.header::after { content:""; position:absolute; right: 95mm; bottom:-80mm; width: 190mm; height: 190mm; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(55,214,200,.20), rgba(31,111,224,0) 65%); }
+.pill { display: inline-block; position: relative; z-index: 2; border: 0.35mm solid rgba(191,219,254,.55); border-radius: 2.6mm;
+  padding: 1.25mm 4.6mm; font-size: 15pt; font-weight: 600; letter-spacing: 0.9pt; color: #cfe3ff; text-transform: uppercase;
+  background: rgba(255,255,255,.06); font-family: 'Montserrat', sans-serif; }
+.title { position: relative; z-index: 2; margin-top: 2.6mm; font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-size: 47pt; line-height: 1.03; letter-spacing: -0.2pt; color: #ffffff; max-width: 780mm; }
+.title .accent { color: #7dd3fc; }
+.author { position: relative; z-index: 2; margin-top: 2.4mm; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 21pt; color: #fff; }
+.affil { position: relative; z-index: 2; margin-top: 1.1mm; font-size: 14.2pt; line-height: 1.33; color: rgba(219,234,254,.92); }
+.badge { position: absolute; right: 13mm; top: 15mm; z-index: 2; background: rgba(255,255,255,.13); border: 0.35mm solid rgba(255,255,255,.25);
+  border-radius: 2.6mm; padding: 1.8mm 5.2mm; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 17pt; color: #eaf3ff; }
+.repo { position: absolute; right: 13mm; bottom: 5mm; z-index: 2; font-size: 11.5pt; color: rgba(207,227,255,.72); letter-spacing: 0.1pt; }
+.accent-line { height: 1.5mm; width: 100%; background: linear-gradient(90deg, #1f6fe0 0%, #38bdf8 45%, #2dd4bf 100%); }
+
+/* ---------------- LAYOUT ---------------- */
+.main { height: 504.5mm; padding: 5.2mm 9mm 5mm 9mm; display: grid; grid-template-columns: 255mm 300mm 1fr; gap: 5.2mm; }
+.col { display: flex; flex-direction: column; gap: 4.8mm; height: 100%; min-width: 0; }
+.card { background: #ffffff; border: 0.35mm solid #dfe7f1; border-radius: 4.2mm; padding: 5.6mm 6.6mm 5.2mm 6.6mm;
+  box-shadow: 0 0.9mm 2.4mm rgba(13,43,92,.07); display: flex; flex-direction: column; overflow: hidden; }
+.sec-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 31pt; line-height: 1.05; color: #0d2b5c; text-transform: uppercase; letter-spacing: 0.15pt; }
+.sec-title::after { content: ""; display: block; width: 17mm; height: 1.15mm; border-radius: 1mm; background: #1f6fe0; margin-top: 2mm; }
+.card-body { margin-top: 3.2mm; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+p { font-size: 19.2pt; line-height: 1.3; color: #1e293b; }
+p + p { margin-top: 2.2mm; }
+b, strong { font-weight: 700; color: #0b2447; }
+.blue { color: #1d5fcc; }
+
+/* ---------------- LEFT: DATA ---------------- */
+.card-data { height: 268mm; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 2.6mm; font-size: 15.9pt; line-height: 1.2; border: 0.35mm solid #e2e8f0; border-radius: 2.4mm; overflow: hidden; }
+.table th { background: #0d2b5c; color: #fff; text-align: left; padding: 1.7mm 2.4mm; font-weight: 600; font-size: 15.1pt; }
+.table td { padding: 1.85mm 2.4mm; border-top: 0.3mm solid #e8eef5; vertical-align: top; }
+.table tr:nth-child(even) td { background: #f5f8fc; }
+.table td:first-child { font-weight: 700; color: #0d2b5c; width: 38mm; }
+.pipeline { display: flex; align-items: stretch; gap: 1.4mm; margin-top: 2.6mm; }
+.pipe-step { flex: 1; background: #eef5ff; border: 0.35mm solid #cfe0fa; border-radius: 2.2mm; padding: 1.7mm 1.8mm; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.pipe-step .k { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12.4pt; color: #0d2b5c; line-height: 1.15; }
+.pipe-step .v { font-size: 12.1pt; color: #475569; margin-top: 0.7mm; line-height: 1.15; }
+.pipe-arrow { display: flex; align-items: center; color: #1f6fe0; font-size: 19pt; font-weight: 700; }
+.fine { font-size: 12.4pt; color: #64748b; line-height: 1.3; }
+.two-col-bullets { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 3.5mm; margin-top: 2.4mm; }
+
+/* ---------------- LEFT: METHOD ---------------- */
+.card-method { height: 220.2mm; }
+.method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.2mm; margin-top: 3mm; }
+.mbox { background: #f7f9fc; border: 0.35mm solid #e2e8f0; border-radius: 2.6mm; padding: 3.0mm 3.1mm 2.8mm 3.1mm; border-left: 1.5mm solid #1f6fe0; }
+.mbox.alt { border-left-color: #0e9f8e; }
+.mbox .mt { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 18.4pt; color: #0d2b5c; line-height: 1.15; }
+.mbox .mb { font-size: 15.9pt; line-height: 1.3; color: #334155; margin-top: 1.6mm; }
+.formula { margin-top: 3mm; background: #0d2b5c; color: #eaf3ff; border-radius: 2.6mm; padding: 2.7mm 4mm; font-size: 15.3pt; line-height: 1.35; }
+.formula .mono { font-family: 'Consolas', 'DejaVu Sans Mono', monospace; color: #7dd3fc; font-size: 14.9pt; }
+.formula b { color: #fff; }
+.method-extra { margin-top: 2.6mm; display: flex; flex-direction: column; gap: 1.3mm; }
+.method-extra .li { font-size: 14.6pt; line-height: 1.28; }
+
+/* ---------------- MIDDLE: DEMO ---------------- */
+.card-demo { height: 283mm; }
+.demo-wrap { position: relative; margin-top: 2.6mm; border-radius: 2.8mm; overflow: hidden; background: #fff; border: 0.35mm solid #e2e8f0; }
+.demo-wrap img { display: block; width: 100%; height: auto; }
+.demo-badge { position: absolute; top: 3mm; right: 3mm; background: #0d2b5c; color: #fff; border-radius: 2mm; padding: 1.2mm 3mm; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 12.2pt; letter-spacing: .2pt; box-shadow: 0 0.5mm 1.5mm rgba(0,0,0,.18); }
+.demo-cap { margin-top: 2.2mm; background: #0d2b5c; color: #eaf3ff; border-radius: 2.6mm; padding: 2.4mm 3.6mm; font-size: 14.2pt; line-height: 1.3; }
+.demo-cap b { color: #fff; }
+.demo-cap .hi { color: #7dd3fc; font-weight: 700; }
+
+/* ---------------- MIDDLE: RESULTS ---------------- */
+.card-results { height: 205.2mm; }
+.bars { margin-top: 2.6mm; display: flex; flex-direction: column; gap: 2.0mm; }
+.brow { display: grid; grid-template-columns: 63mm 1fr 42mm; align-items: center; gap: 2.2mm; }
+.blabel { font-size: 14.8pt; font-weight: 600; color: #1e293b; white-space: nowrap; }
+.bar-track { height: 6.4mm; background: #edf2f8; border-radius: 1.6mm; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 1.6mm; background: #94a3b8; }
+.bar-fill.fno { background: linear-gradient(90deg, #1f6fe0, #4f96f5); }
+.bar-fill.fusion { background: linear-gradient(90deg, #e11d48, #fb7185); }
+.bar-fill.cnn { background: linear-gradient(90deg, #0e9f8e, #2dd4bf); }
+.bval { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 16.1pt; color: #0d2b5c; text-align: right; white-space: nowrap; }
+.bval small { font-weight: 600; font-size: 10.6pt; color: #64748b; }
+.bnote { font-size: 12.3pt; color: #64748b; margin-top: 2.0mm; line-height: 1.28; }
+.keybox { margin-top: 2.8mm; background: #eafaf3; border: 0.35mm solid #b7ecd4; border-radius: 2.6mm; padding: 2.8mm 3.6mm; }
+.keybox .kt { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 13.2pt; color: #0b6b45; text-transform: uppercase; letter-spacing: .3pt; }
+.keybox .kb { font-size: 15.5pt; line-height: 1.32; color: #134e3a; margin-top: 1mm; }
+.keybox b { color: #064e3b; }
+
+/* ---------------- RIGHT: INTRO ---------------- */
+.card-intro { height: 143mm; }
+.hl-blue { margin-top: 2.6mm; background: linear-gradient(100deg, #1f6fe0 0%, #1a56c4 100%); color: #fff; border-radius: 2.8mm; padding: 2.6mm 4mm 2.5mm 4mm; }
+.hl-blue .big { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 34pt; line-height: 1.0; }
+.hl-blue .sm { font-size: 13.4pt; line-height: 1.3; color: rgba(235,244,255,.95); margin-top: 0.9mm; }
+.li { position: relative; padding-left: 5mm; font-size: 14.6pt; line-height: 1.32; color: #1e293b; }
+.li + .li { margin-top: 1.55mm; }
+.li::before { content: ""; position: absolute; left: 0.5mm; top: 2.15mm; width: 2mm; height: 2mm; border-radius: 50%; background: #1f6fe0; }
+.li.teal::before { background: #0e9f8e; }
+.intro-list { margin-top: 2.4mm; }
+
+/* ---------------- RIGHT: ROBUST ---------------- */
+.card-robust { height: 150mm; }
+.robust-img { display: block; width: 100%; height: auto; margin-top: 1.6mm; }
+.robust-list { margin-top: 1.2mm; display: grid; grid-template-columns: 1fr 1fr; gap: 0.8mm 3mm; }
+.robust-list .li { font-size: 12.9pt; line-height: 1.25; padding-left: 3.8mm; }
+.robust-list .li::before { top: 1.9mm; width: 1.7mm; height: 1.7mm; }
+
+/* ---------------- RIGHT: CONCLUSIONS ---------------- */
+.card-concl { height: 185.2mm; }
+.card-concl .li { font-size: 15.9pt; line-height: 1.32; }
+.practice { margin-top: 2.2mm; background: #fff7e8; border: 0.35mm solid #f7d58b; border-radius: 2.6mm; padding: 2.3mm 3.4mm; font-size: 14.3pt; line-height: 1.3; color: #5b3a07; }
+.practice b { color: #7c2d12; }
+.src { margin-top: auto; padding-top: 1.4mm; font-size: 10.6pt; line-height: 1.28; color: #64748b; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="pill">Научно-исследовательская работа</div>
+    <div class="title">Нейронный оператор Фурье для поиска транзитов<br><span class="accent">экзопланет</span> по данным TESS</div>
+    <div class="author">Никита Дмитриевич Жуков</div>
+    <div class="affil">Самарский национальный исследовательский университет им. академика С. П. Королёва<br>Институт информатики и кибернетики, кафедра технической кибернетики</div>
+    <div class="badge">Самара · 2026</div>
+    <div class="repo">github.com/i235gl1246o-19234776/fno-research</div>
+  </div>
+  <div class="accent-line"></div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- ============ LEFT COLUMN ============ -->
+    <div class="col">
+
+      <div class="card card-data">
+        <div class="sec-title">Задача и данные</div>
+        <div class="card-body">
+          <p><b>TESS</b> (NASA, 2018) снимает почти всё небо в 2-минутном режиме. После свёртки по эфемеридам TOI кривая становится функцией фазы φ ∈ [−0.5; 0.5), а транзит всегда находится в φ = 0.</p>
+          <p><b>Классы:</b> «планета» — подтверждённые и известные планеты (TFOPWG <b>CP + KP</b>); «ложное срабатывание» (<b>FP</b>) — затменные двойные, бленды, инструментальные сигналы.</p>
+          <table class="table">
+            <tr><th>Параметр</th><th>Значение</th></tr>
+            <tr><td>Выборка</td><td>900 звёзд: 450 планет / 450 FP, 40 секторов TESS</td></tr>
+            <tr><td>Кривые</td><td>SPOC 2-min, PDCSAP; 512 фазовых бинов на кривую</td></tr>
+            <tr><td>Вход</td><td>4×512: z-поток, маска данных, sin 2πφ, cos 2πφ</td></tr>
+            <tr><td>Aux</td><td>10 признаков: log P, длительность, duty, T<sub>eff</sub>, log g, R*, T<sub>mag</sub>, 3 флага пропусков</td></tr>
+            <tr><td>Сплит</td><td>630 / 134 / 136 (train / val / test), по одной кривой на звезду</td></tr>
+          </table>
+          <div class="pipeline">
+            <div class="pipe-step"><div class="k">TESS SPOC</div><div class="v">2 мин, PDCSAP</div></div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step"><div class="k">Фолдинг</div><div class="v">по P, t₀ из TOI</div></div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step"><div class="k">512 бинов</div><div class="v">z-поток + маска</div></div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step"><div class="k">FNO1d</div><div class="v">маска + p(планета)</div></div>
+          </div>
+          <div class="two-col-bullets">
+            <div class="li" style="font-size:13.2pt">Sequence-цель: маска транзитного окна |φ| &lt; T<sub>dur</sub>/(2P)</div>
+            <div class="li" style="font-size:13.2pt">Метрики: ROC-AUC, AP, Dice маски, Brier</div>
+            <div class="li teal" style="font-size:13.2pt">Аугментация: шум σ ≤ 0.4, маскирование 5% бинов</div>
+            <div class="li teal" style="font-size:13.2pt">Обучение на CPU: ≈ 4–5 с/эпоха, 3 сида</div>
+          </div>
+          <p style="font-size:13.1pt; color:#475569; margin-top:2.2mm; line-height:1.3">Эфемериды (P, t₀, T<sub>dur</sub>) берутся из TOI-каталога; на практике период находит BLS/TLS, а FNO выполняет веттинг и оценку параметров. Тест — 136 звёзд (68 / 68).</p>
+          <div class="src">Литература: Li et al., ICLR 2021 (arXiv:2010.08895); Shallue &amp; Vanderburg 2018; Yu et al. 2019; Osborn et al. 2020; Valizadegan et al. 2022; Guerrero et al. 2021; Kovács et al. 2002; Hippke &amp; Heller 2019.</div>
+        </div>
+      </div>
+
+      <div class="card card-method">
+        <div class="sec-title">Метод: FNO1d</div>
+        <div class="card-body">
+          <div class="method-grid">
+            <div class="mbox">
+              <div class="mt">Спектральная свёртка</div>
+              <div class="mb">IFFT(R · FFT(h)): обучаемые веса R ∈ C<sup>48×48×32</sup> на 32 низких модах. O(L log L), веса не зависят от L.</div>
+            </div>
+            <div class="mbox alt">
+              <div class="mt">Локальная ветка k = 9</div>
+              <div class="mb">Циркулярная свёртка по фазе, рецептивное поле ≈ 32 бина ≈ ширина транзита. Абляция: k=5 → 0.902, <b>k=9 → 0.915</b>, k=15 → 0.900.</div>
+            </div>
+            <div class="mbox alt">
+              <div class="mt">Две головы + регрессия</div>
+              <div class="mb">Sequence: маска транзита по фазе. Scalar: пулинг латента (avg + attention + max) и aux-башня. Глубина r = 0.73, длительность r = 0.81.</div>
+            </div>
+            <div class="mbox">
+              <div class="mt">Loss и обучение</div>
+              <div class="mb">BCE + masked BCE/Dice + SmoothL1; шум σ ≤ 0.4, маскирование 5% бинов; AdamW, cosine, early stopping, 3 сида.</div>
+            </div>
+          </div>
+          <div class="method-extra">
+            <div class="li">Глобальная свёртка <b>O(L log L)</b> видит всю фазовую кривую за один слой.</div>
+            <div class="li teal">Веса <b>R</b> не зависят от L → zero-shot перенос между сетками.</div>
+            <div class="li">FFT циркулярна → корректная периодичность фазы (φ = ±0.5).</div>
+          </div>
+          <div class="formula">
+            <b>FNO-блок × 4:</b> <span class="mono">h ← h + IFFT(R·FFT(h)) + Conv_k9(h) → GroupNorm(8) → GELU</span><br>
+            width 48 · modes 32 · depth 4 · k = 9 · <b>715 545 параметров</b> · lift / projection 1×1 conv
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ MIDDLE COLUMN ============ -->
+    <div class="col">
+
+      <div class="card card-demo">
+        <div class="sec-title">Демонстрация</div>
+        <div class="card-body">
+          <div class="demo-wrap">
+            <img src="poster_figs/poster_demo.png" alt="Сырая кривая TESS и фолдинг с маской FNO">
+          </div>
+          <div class="demo-cap"><b>TESS SPOC (2 мин) → фолдинг по эфемеридам TOI → маска транзита и вероятность планеты за один проход FNO1d.</b> Пример: TIC 204376737, p(планета) = <span class="hi">0.94</span>, P = 3.36 дн. Модель находит транзит в фазе 0 и не путает его с шумом.</div>
+        </div>
+      </div>
+
+      <div class="card card-results">
+        <div class="sec-title">Результаты</div>
+        <div class="card-body">
+          <div class="bars">
+            <div class="brow"><div class="blabel">CNN1d (AstroNet)</div><div class="bar-track"><div class="bar-fill cnn" style="width:100%"></div></div><div class="bval">0.930 <small>AP .939</small></div></div>
+            <div class="brow"><div class="blabel">FNO + GBDT (fusion)</div><div class="bar-track"><div class="bar-fill fusion" style="width:97.5%"></div></div><div class="bval">0.928 <small>AP .925</small></div></div>
+            <div class="brow"><div class="blabel">BiLSTM</div><div class="bar-track"><div class="bar-fill" style="width:91.3%"></div></div><div class="bval">0.923 <small>AP .927</small></div></div>
+            <div class="brow"><div class="blabel">Transformer</div><div class="bar-track"><div class="bar-fill" style="width:86.3%"></div></div><div class="bval">0.919 <small>AP .912</small></div></div>
+            <div class="brow"><div class="blabel">GBDT aux+shape</div><div class="bar-track"><div class="bar-fill" style="width:83.8%"></div></div><div class="bval">0.917 <small>AP .911</small></div></div>
+            <div class="brow"><div class="blabel">FNO1d (k=9, наша)</div><div class="bar-track"><div class="bar-fill fno" style="width:81.3%"></div></div><div class="bval">0.915 <small>AP .915</small></div></div>
+          </div>
+          <div class="bnote">ROC-AUC на тесте (136 звёзд); длина полосы ∝ (AUC − 0.85)/0.08. Также: GBDT-aux 0.895 · MLP 0.881 · FNO k=5 0.902 · GBDT-shape (только форма) 0.767.</div>
+          <div class="keybox">
+            <div class="kt">Ключевой вывод</div>
+            <div class="kb"><b>FNO1d (k=9): AUC 0.915 / AP 0.915</b> без ручных признаков формы; fusion FNO + GBDT — <b>0.928 / 0.925</b>. Разница с лучшей CNN (+0.015 AUC) статистически незначима: 95% CI [−0.005; +0.036]. Только по кривой (без метаданных): FNO 0.790 против GBDT-shape 0.767.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ RIGHT COLUMN ============ -->
+    <div class="col">
+
+      <div class="card card-intro">
+        <div class="sec-title">Введение</div>
+        <div class="card-body">
+          <p>TESS производит <b>~1 млн кривых блеска в месяц</b> (FFI). Уже за основную миссию каталог TOI содержит тысячи кандидатов, а ручной разбор не масштабируется. Нужен автоматический <b>веттинг</b>: отличить планету от ложного срабатывания и локализовать транзит.</p>
+          <div class="hl-blue">
+            <div class="big">2241 кандидат TOI</div>
+            <div class="sm">за основную миссию TESS (Guerrero et al., 2021) · в нашей выборке 900 кривых: 450 планет / 450 FP, 40 секторов</div>
+          </div>
+          <p style="margin-top:2.2mm"><b>Цель</b> — оператор «фазовая кривая → маска транзита + вероятность планеты» на основе FNO и сравнение с AstroNet/CNN, BiLSTM, Transformer, GBDT. <b>Новизна:</b> FNO для транзитов TESS ранее не применялся.</p>
+        </div>
+      </div>
+
+      <div class="card card-robust">
+        <div class="sec-title">Устойчивость и инвариантность</div>
+        <div class="card-body">
+          <img class="robust-img" src="poster_figs/poster_robust.png" alt="Устойчивость к пропускам и перенос между сетками">
+          <div class="robust-list">
+            <div class="li">60% пропусков бинов: FNO <b>0.900</b> vs CNN 0.842</div>
+            <div class="li">Шум σ = 2: FNO <b>0.912</b> vs CNN 0.907</div>
+            <div class="li teal">256→1024 бина: ΔAP <b>−0.037</b> vs CNN −0.103</div>
+            <div class="li teal">FFT-свёртка циркулярна: периодичность фазы</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-concl">
+        <div class="sec-title">Выводы</div>
+        <div class="card-body">
+          <div class="li">FNO1d (k=9) — в группе лидеров: <b>AUC 0.915 / AP 0.915</b>, без ручных признаков формы (3 сида: 0.927 / 0.895 / 0.900).</div>
+          <div class="li">Fusion FNO + GBDT: <b>0.928 / 0.925</b> — выше каждого компонента и на уровне лучшей CNN (0.930; разница незначима).</div>
+          <div class="li teal">Устойчивость: 60% пропусков — FNO 0.900 vs CNN 0.842; шум σ=2 — 0.912 vs 0.907.</div>
+          <div class="li teal">Zero-shot 256→1024 бина: ΔAP −0.037 (FNO) vs −0.103 (CNN); O(L log L), 715K параметров.</div>
+          <div class="li">Ограничения: CNN точнее на полной сетке и в 8× легче; aux-признаки сами по себе дают AUC 0.895; тест — 136 звёзд.</div>
+          <div class="practice"><b>Практика:</b> FNO — для неоднородных/пропущенных кривых и смены каденции; fusion FNO + GBDT — для максимальной точности; CNN — если сетка всегда полная и нужна минимальная модель.</div>
+          <div class="src">Код, ноутбук и данные: github.com/i235gl1246o-19234776/fno-research · TESS SPOC / MAST · NASA Exoplanet Archive (TOI)</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
